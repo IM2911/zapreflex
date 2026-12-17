@@ -1,0 +1,45 @@
+{
+ "palettes": [
+  "white-mint-tiles",
+  "cobalt-on-sand",
+  "black-crimson"
+ ],
+ "types": [
+  "schibsted",
+  "albert",
+  "epilogue"
+ ],
+ "dealt": [
+  "schibsted",
+  "geist",
+  "urbanist",
+  "albert",
+  "figtree",
+  "fraunces",
+  "epilogue",
+  "gabarito",
+  "mona"
+ ],
+ "moments": [
+  {
+   "id": "marquee-row",
+   "at": "2026-12-15T07:07:41.298Z",
+   "seed": "60946e5d"
+  },
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-15T09:21:28.146Z",
+   "seed": "ed75f0b3"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-17T11:07:41.928Z",
+   "seed": "c35478f3"
+  },
+  {
+   "id": "line-carries-colour",
+   "at": "2026-12-17T11:07:41.928Z",
+   "seed": "c35478f3"
+  }
+ ]
+}

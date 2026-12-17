@@ -1,0 +1,257 @@
+{
+ "start": "2026-12-17T11:07:36.487Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 1,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-17T11:20:44.020Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T11:23:16.985Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 12,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "dir": "C:\\Users\\Izam\\Desktop\\PROYECTOS_YT_WEB\\zapreflex",
+  "kind": "software",
+  "start": "2026-12-17T11:07:36.487Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "out",
+  "category": "free reflex and brain tests",
+  "primary": "Test your reaction time"
+ },
+ "manual": true,
+ "roundKey": "ca5a44c80de25d63:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "0631af089e745f23",
+ "page": "out/index.html",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "the checks ran past 9.5 minutes"
+  ],
+  "seconds": {}
+ },
+ "open": [
+  {
+   "check": "copy-headings",
+   "where": "h2#science-h \"Guides to the science behind each score\"",
+   "msg": "\"Guides to the science behind each score\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Where does the profile s\", \"How do I share a score c\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#science-h \"Guides to the science behind each score\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.span-5 > div.card-share > div:nth-of-type(2) > p.lbl \"Reaction time\"",
+   "msg": "body text over a effect reads at 4.2:1 at its worst tenth (needs 4.5:1) (and 1 more like it: \"ms\")",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.span-5 > div.card-share > div:nth-of-type(2) > p.lbl \"Reaction time\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#science / section#questions",
+   "msg": "568px between these sections, +101% against the median 282px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#science / section#questions"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#questions / footer#contact",
+   "msg": "350px between these sections, +64% against the median 214px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#questions / footer#contact"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#tests \"Five tests for reflexes and memory Each \"",
+   "msg": "the section's content does not fit it: its content is 106px taller than the section (scrollHeight 1906, clientHeight 1800); its lowest content ends 1906px below its top, past 1728px (the section less 72px of bottom padding); 6 parts lie outside the section's box (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#tests \"Five tests for reflexes and memory Each \"",
+    "section#tests > div.wrap > div.grid.g3 > a.card.card--row:nth-of-type(4) \"Number memory test A number flashes, you\"",
+    "#tests section.section.g2 \"Five tests for reflexes and memo\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div.wrap > div.grid.g3 > a.card.card--row:nth-of-type(4) > div.panel \"4170293\"",
+   "msg": "\"4170293\" lies outside section 3 (1581 to 1906px from its top; the section is 1800px tall) (and 1 more like it: \"4170293\") (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.g3 > a.card.card--row:nth-of-type(4) > div.panel \"4170293\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#tests \"Five tests for reflexes and memory Each \"",
+   "msg": "screen group 1 of this two-screen section fills 16.1% of a screen: 40% or more (25% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#tests \"Five tests for reflexes and memory Each \""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#tests \"Five tests for reflexes and memory Each \"",
+   "msg": "the screen at scroll 3600px (stride 4) shows 34px of section 3 and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#tests \"Five tests for reflexes and memory Each \""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "h2#profile-h \"Every test and every best in one profile\"",
+   "msg": "headings of two sections show whole on one screen at 13 of 127 scroll positions (10.2%; at scroll 250, 300, 350, 400px), here with \"Click!\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#profile-h \"Every test and every best in one profile\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.closing__links > div.footer__legal > span:nth-of-type(1) > a:nth-of-type(2) \"Terms\"",
+   "msg": "left edge at 196px, 5px off a common edge of its section at 201px (7 elements, like a)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__links > div.footer__legal > span:nth-of-type(1) > a:nth-of-type(2) \"Terms\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#statement section.section.statement \"Your scores, your browser Every \"",
+   "msg": "framed, 34px of #tests section.section.g2 \"Five tests for reflexes and memo\" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#statement section.section.statement \"Your scores, your browser Every \""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#questions section.section \"Questions about the tests Someth\"",
+   "msg": "framed, 301px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#questions section.section \"Questions about the tests Someth\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 19,
+ "at": "2026-12-17T14:52:28.877Z",
+ "note": "the checks ran past 9.5 minutes"
+}

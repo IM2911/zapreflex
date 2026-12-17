@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zapreflex: free reflex and brain tests</title>
+<meta name="description" content="Five free browser tests: reaction time, aim, typing speed, number memory and colour vision. Two minutes each, a profile of your bests, a score card to share. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zapreflex: free reflex and brain tests">
+<meta property="og:description" content="Reaction, aim, typing, memory and colour. Five tests, two minutes each. Beat your best and share it.">
+<meta property="og:url" content="https://zapreflex.pages.dev/">
+<meta property="og:image" content="https://zapreflex.pages.dev/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://zapreflex.pages.dev/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="google-site-verification" content="ecRzOImQTkNyYt3wZxavvCTFMINYzUUIGXoGVSLXBVQ">
+<!-- adsense:start · written by scripts/sync-adsense.mjs from NEXT_PUBLIC_ADSENSE_CLIENT: change that, not this block -->
+<meta name="google-adsense-account" content="ca-pub-7078476725987475">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7078476725987475" crossorigin="anonymous"></script>
+<!-- adsense:end -->
+<link rel="preload" href="/assets/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<!-- <html lang="en" data-radius="round">; keep this <style> after the links: layout.css resets --ly-scale -->
+<style>
+/* Epilogue and JetBrains Mono (SIL Open Font License), self-hosted: no request to Google Fonts */
+@font-face { font-family: "Epilogue"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/epilogue-latin.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+:root {
+  --p-bg: #0a0a0a; --p-surface: #151515; --p-ink: #efefef; --p-muted: #8c8c8c;
+  --p-accent: #b11226; --p-accent-ink: #ffffff; --p-action: #b11226; --p-action-ink: #ffffff;
+  --p-inv-bg: #efefef; --p-inv-surface: #dcdcdc; --p-inv-ink: #0a0a0a; --p-inv-muted: #565656;
+  --p-inv-accent: #b11226; --p-inv-accent-ink: #ffffff; --p-inv-action: #b11226; --p-inv-action-ink: #ffffff;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js">
+<!-- page CSS: only what sits inside a visual (the collage's pieces and the test screens, drawn as Zapreflex's own UI) -->
+<style>
+  .ly-collage { container-type: inline-size; }
+  .ly-collage .ly-piece { border-radius: 4cqw; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 30px 60px -24px rgb(0 0 0 / .8); }
+  .zp { font-family: "Epilogue", system-ui, sans-serif; color: #efefef; }
+  .zp-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .ly-collage .pc-go { background: #19c37d; color: #071a10; display: grid; place-content: center; text-align: center; gap: 1.4cqw; }
+  .pc-go b { font: 500 9cqw/1 "Epilogue", sans-serif; letter-spacing: -0.04em; }
+  .pc-go small { font: 400 max(13px, 2.2cqw)/1.3 "Epilogue", sans-serif; }
+  .ly-collage .pc-wait { background: #b11226; color: #fff; display: grid; place-content: center; text-align: center; gap: 1.4cqw; }
+  .pc-wait b { font: 500 6.6cqw/1 "Epilogue", sans-serif; letter-spacing: -0.03em; }
+  .pc-wait small { font: 400 max(13px, 2cqw)/1.3 "Epilogue", sans-serif; opacity: .85; }
+  .ly-collage .pc-score { background: #1b1b1b; padding: 3.6cqw 4cqw; display: grid; gap: 1.2cqw; align-content: start; }
+  .pc-score .lbl { font: 500 max(13px, 1.8cqw)/1.2 "Epilogue", sans-serif; color: #8c8c8c; }
+  .pc-score .val { font: 500 10cqw/1 "Epilogue", sans-serif; letter-spacing: -0.04em; }
+  .pc-score .val i { font: 400 3.4cqw/1 "JetBrains Mono", monospace; color: #e0283f; font-style: normal; margin-left: 1cqw; }
+  .pc-score .pb { justify-self: start; background: #b11226; color: #fff; border-radius: 99px; padding: .8cqw 2.2cqw; font: 500 max(13px, 1.8cqw)/1.2 "Epilogue", sans-serif; }
+  .ly-collage .pc-aim { background: #151515; position: relative; }
+  .pc-aim .t { position: absolute; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; border: 1.4cqw solid #e0283f; background: radial-gradient(circle, #efefef 0 18%, transparent 19% 44%, #e0283f 45% 62%, transparent 63%); }
+  .pc-aim .left { position: absolute; left: 4cqw; top: 3.4cqw; font: 400 max(13px, 1.8cqw)/1 "JetBrains Mono", monospace; color: #8c8c8c; }
+  .ly-collage .pc-type { background: #1b1b1b; padding: 4cqw; display: grid; gap: 2.4cqw; align-content: center; }
+  .pc-type p { margin: 0; font: 400 max(13px, 3cqw)/1.7 "JetBrains Mono", monospace; color: rgb(239 239 239 / .7); }
+  .pc-type p .ok { color: #8c8c8c; } .pc-type p .cur { background: rgb(177 18 38 / .35); color: #efefef; border-radius: .8cqw; padding: 0 .8cqw; }
+  .pc-type .in { border: 1px solid #3a3a3a; border-radius: 99px; padding: 1.6cqw 3cqw; font: 400 max(13px, 3cqw)/1 "JetBrains Mono", monospace; }
+  .ly-collage .pc-mem { background: #151515; display: grid; place-content: center; text-align: center; gap: 2.4cqw; }
+  .pc-mem b { font: 400 7cqw/1 "JetBrains Mono", monospace; letter-spacing: .12em; }
+  .pc-mem .bar { height: 1cqw; width: 30cqw; border-radius: 99px; background: #3a3a3a; overflow: hidden; justify-self: center; }
+  .pc-mem .bar i { display: block; height: 100%; width: 62%; background: #e0283f; }
+  .ly-collage .pc-col { background: #151515; padding: 3.4cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+  .pc-col i { aspect-ratio: 1; border-radius: 1.6cqw; background: hsl(204 68% 48%); }
+  .pc-col i.odd { background: hsl(204 68% 55%); }
+  .ly-collage .pc-ok { background: #1b1b1b; display: grid; place-content: center; text-align: center; gap: 1cqw; padding: 3cqw; }
+  .pc-ok b { font: 500 6cqw/1 "Epilogue", sans-serif; color: #19c37d; letter-spacing: -0.03em; }
+  .pc-ok small { font: 400 max(13px, 2cqw)/1.3 "Epilogue", sans-serif; color: #8c8c8c; }
+  @media (max-width: 639px) { .pc-type p { font-size: 13px; line-height: 1.5; } .pc-type .in { display: none; } }
+
+  /* the app frame (sections-library app-frame recipe) */
+  .app.ui { --fx-bg: #0a0a0a; --fx-surface: #1b1b1b; --fx-ink: #efefef; --fx-muted: #8c8c8c; --fx-accent: #e0283f; --fx-accent-ink: #fff; --ui-font: "Epilogue", system-ui, sans-serif; --ui-mono: "JetBrains Mono", monospace; --ui-radius: 16px;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  .run { padding: 20px; display: grid; gap: 16px; align-content: start; }
+  .run__head { display: flex; justify-content: space-between; align-items: center; font: 500 13px/1 "Epilogue", sans-serif; color: #8c8c8c; }
+  .run__head b { color: #efefef; font-weight: 500; font-size: 15px; }
+  .run__stage { border-radius: 14px; background: #19c37d; color: #071a10; min-height: 220px; display: grid; place-content: center; text-align: center; gap: 6px; }
+  .run__stage b { font: 500 56px/1 "Epilogue", sans-serif; letter-spacing: -0.04em; }
+  .run__stage small { font: 400 13px/1.3 "Epilogue", sans-serif; }
+  .run__tries { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .run__tries span { border: 1px solid #262626; border-radius: 12px; padding: 10px; font: 400 13px/1.2 "JetBrains Mono", monospace; color: #8c8c8c; }
+  .run__tries span b { display: block; margin-top: 4px; font: 500 18px/1 "Epilogue", sans-serif; color: #efefef; }
+  .run__tries span.is-best { border-color: #b11226; }
+  .run__foot { display: flex; justify-content: space-between; font: 400 13px/1.3 "Epilogue", sans-serif; color: #8c8c8c; }
+  .run__foot b { color: #efefef; font-weight: 500; }
+  @media (max-width: 639px) { .run__tries { grid-template-columns: repeat(3, 1fr); } .run__tries span:nth-child(n+4) { display: none; } }
+
+  /* the five test cards' panels */
+  .tst { position: absolute; inset: 0; display: grid; place-content: center; }
+  .tst--go { background: #19c37d; color: #071a10; text-align: center; }
+  .tst--go b { font: 500 44px/1 "Epilogue", sans-serif; letter-spacing: -0.04em; }
+  .tst--aim { background: #101010; }
+  .tst--aim i { position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; border: 6px solid #e0283f; background: radial-gradient(circle, #efefef 0 18%, transparent 19% 44%, #e0283f 45% 62%, transparent 63%); }
+  .tst--type { background: #101010; padding: 24px; place-content: center start; }
+  .tst--type p { margin: 0; font: 400 17px/1.8 "JetBrains Mono", monospace; color: rgb(239 239 239 / .7); }
+  .tst--type .ok { color: #8c8c8c; } .tst--type .cur { background: rgb(177 18 38 / .35); color: #efefef; border-radius: 6px; padding: 0 4px; }
+  .tst--mem { background: #101010; text-align: center; }
+  .tst--mem b { font: 400 34px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #efefef; }
+  .tst--col { background: #101010; padding: 20px; grid-template-columns: repeat(5, 40px); gap: 6px; }
+  .tst--col i { width: 40px; height: 40px; border-radius: 8px; background: hsl(336 62% 46%); }
+  .tst--col i.odd { background: hsl(336 62% 51%); }
+
+  .nav__logo .mark, .footer .nav__logo .mark { flex: none; }
+  /* the kit's ring is drawn in --action; crimson reads 2.8:1 on this black, so the ring takes the ink (3:1 or more) */
+  :focus-visible { outline-color: var(--ink); }
+
+  /* the share card shown beside the questions: Zapreflex's own score card, drawn small */
+  .card-share { aspect-ratio: 4 / 5; max-width: 300px; margin-top: var(--s-6); border-radius: 20px; padding: 24px; display: grid; align-content: space-between; color: #efefef;
+    background: radial-gradient(120% 70% at 50% 25%, rgb(177 18 38 / .55), transparent 70%), #0a0a0a; border: 1px solid #262626; font-family: "Epilogue", sans-serif; }
+  .card-share .top { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
+  .card-share .top i { width: 18px; height: 18px; background: linear-gradient(#b11226 0 30%, transparent 30% 38%, #efefef 38% 62%, transparent 62% 70%, #efefef 70%); border-radius: 4px; }
+  .card-share .lbl { font-size: 15px; color: #d6d6d6; }
+  .card-share .val { font-size: 76px; font-weight: 500; line-height: .9; letter-spacing: -0.05em; }
+  .card-share .val span { font: 400 20px "JetBrains Mono", monospace; color: #ffd0d6; letter-spacing: 0; margin-left: 6px; }
+  .card-share .ln { font-size: 14px; line-height: 1.35; }
+  .card-share .url { font-size: 13px; color: #8c8c8c; }
+  .mark[data-mark="stack"] { color: var(--ink); }
+</style>
+</head>
+<body>
+<!-- taste-skill deal · kind software · hero triptych (collage of Zapreflex's own test screens, three sets) · palette black-crimson
+     (a near-black ground and a red accent: the red-then-green of a reaction test, on the dark of a games room) · pairing epilogue ·
+     radius round · ground sand (lit ground) · nav-mega · footer-columns · close-type · rhythm dark-band (#science, the light inverse band) ·
+     buttons tonal · mark stack · moments word-highlight (#statement) and line-carries-colour (#science) · no WebGL effect: the app frame
+     takes no ground behind it and the collage is the hero's picture -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Zapreflex</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="/tests">Tests <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Reflexes</p>
+              <a href="/reaction-time-test">Reaction time<span>Click when it turns green</span></a>
+              <a href="/aim-trainer">Aim trainer<span>Thirty targets, one clock</span></a>
+              <a href="/typing-speed-test">Typing speed<span>Words per minute in 30s</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Mind</p>
+              <a href="/number-memory-test">Number memory<span>One more digit each round</span></a>
+              <a href="/colour-vision-test">Colour vision<span>Spot the different shade</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="/profile">
+              <div class="panel"><div class="tst tst--go" aria-hidden="true"><b>231 ms</b></div></div>
+              <span class="t-card">Your profile</span>
+              <span class="t-small muted">Five bests on one chart</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="/profile">Profile</a></div>
+      <div class="nav__item"><a class="nav__link" href="/guides">Guides</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/reaction-time-test">Test your reaction time</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Free reflex and brain tests</h1>
+        <p class="hero__lead">Reaction, aim, typing, memory and colour: 5 tests, 2 minutes each, no sign-up.</p>
+      </div>
+      <div class="ly-collage span-6 start-4 zp" role="img" aria-label="Zapreflex test screens: the reaction test turning green with a 231 millisecond score, the aim trainer and typing test, then the number memory and colour tests">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc-wait" style="left: 4%; top: 6%; width: 48%; height: 40%"><b>Wait for green…</b><small>Don't click yet</small></div>
+          <div class="ly-piece pc-go" style="left: 30%; top: 36%; width: 66%; height: 40%"><b>Click!</b><small>Try 3 of 5</small></div>
+          <div class="ly-piece pc-score" style="left: 4%; top: 72%; width: 50%; height: 24%"><span class="lbl">Reaction time · average</span><span class="val">231<i>ms</i></span></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-aim" style="left: 4%; top: 6%; width: 58%; height: 52%"><span class="left">17 left</span><i class="t" style="left: 66%; top: 58%"></i></div>
+          <div class="ly-piece pc-type" style="left: 38%; top: 48%; width: 58%; height: 48%"><p><span class="ok">every light home </span><span class="cur">turn</span> picture again change off play spell air away</p><span class="in">tur</span></div>
+          <div class="ly-piece pc-score" style="left: 66%; top: 6%; width: 30%; height: 34%"><span class="lbl">Typing</span><span class="val">68<i>wpm</i></span><span class="pb">New best</span></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc-mem" style="left: 4%; top: 6%; width: 60%; height: 40%"><b>58204917</b><span class="bar"><i></i></span></div>
+          <div class="ly-piece pc-col" style="left: 46%; top: 42%; width: 50%; height: 54%"><i></i><i></i><i></i><i></i><i></i><i></i><i class="odd"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ly-piece pc-ok" style="left: 4%; top: 56%; width: 36%; height: 26%"><b>Correct</b><small>8 digits. Ready for 9?</small></div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="/reaction-time-test">Test your reaction time</a></div>
+    </div></div>
+  </section>
+
+  <!-- app-frame: the product big, the list of tests beside the open run -->
+  <section class="section" id="profile" aria-labelledby="profile-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="profile-h" class="span-5">Every test and every best in one profile</h2>
+        <p class="span-6 start-7">Pick a test, play a run, and your best lands in the list with your last five tries. It all stays in your browser, with no account. <a class="link" href="/profile">Open your profile</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The Zapreflex profile: five tests listed with their best scores beside an open reaction time run, its five tries and a new personal best">
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-open="Played" data-work="Playing" data-done="Best">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Zapreflex <i>/</i> <b>Profile</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">All tests<em>5</em></span>
+                <span class="ui-win__nav">Reflexes<em>3</em></span>
+                <span class="ui-win__nav">Mind<em>2</em></span>
+                <span class="ui-win__label">History</span>
+                <span class="ui-win__nav">Today</span>
+                <span class="ui-win__nav">This week</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Test</span><span>Best</span><span>Status</span><span>When</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">RT</span><span class="ui-win__who">Reaction time</span><span class="ui-win__sub">231 ms · 5 tries</span><span class="ui-win__st is-you">New best</span><span class="ui-win__age">now</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">AT</span><span class="ui-win__who">Aim trainer</span><span class="ui-win__sub">482 ms per target · 2 misses</span><span class="ui-win__st is-done">Best</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">TY</span><span class="ui-win__who">Typing speed</span><span class="ui-win__sub">68 wpm · 97% accuracy</span><span class="ui-win__st is-done">Best</span><span class="ui-win__age">9m</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">NM</span><span class="ui-win__who">Number memory</span><span class="ui-win__sub">9 digits</span><span class="ui-win__st">Played</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="5">CV</span><span class="ui-win__who">Colour vision</span><span class="ui-win__sub">Level 17 · 3 misses</span><span class="ui-win__st">Played</span><span class="ui-win__age">20m</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">RT</span><span class="ui-win__who">Reaction time</span><span class="ui-win__sub">247 ms · 5 tries</span><span class="ui-win__st">Played</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="4">TY</span><span class="ui-win__who">Typing speed</span><span class="ui-win__sub">61 wpm · 95% accuracy</span><span class="ui-win__st">Played</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="3">AT</span><span class="ui-win__who">Aim trainer</span><span class="ui-win__sub">530 ms per target · 4 misses</span><span class="ui-win__st">Played</span><span class="ui-win__age">2h</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="2">NM</span><span class="ui-win__who">Number memory</span><span class="ui-win__sub">8 digits</span><span class="ui-win__st">Played</span><span class="ui-win__age">2h</span></li>
+                  <li class="ui-win__row"><span class="ui-avatar" data-tone="1">RT</span><span class="ui-win__who">Reaction time</span><span class="ui-win__sub">262 ms · 5 tries</span><span class="ui-win__st">Played</span><span class="ui-win__age">1d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="run zp">
+            <div class="run__head"><b>Reaction time test</b><span>Try 5 of 5</span></div>
+            <div class="run__stage"><b>Click!</b><small>Space works too</small></div>
+            <div class="run__tries">
+              <span>Try 1<b>254</b></span><span>Try 2<b>238</b></span><span class="is-best">Try 3<b>209</b></span><span>Try 4<b>226</b></span><span>Try 5<b>228</b></span>
+            </div>
+            <div class="run__foot"><span>Average <b>231 ms</b></span><span>Previous best <b>247 ms</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tests" aria-labelledby="tests-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tests-h">Three tests for your reflexes</h2>
+        <p>Speed of eye, hand and fingers. Each takes about a minute and saves your best.</p>
+      </div>
+      <div class="grid g3">
+        <a class="card card--row card--open span-4" href="/reaction-time-test">
+          <h3>Reaction time test</h3>
+          <p>Wait for green, click. Five tries, one average.</p>
+          <div class="panel"><div class="tst tst--go" aria-hidden="true"><b>Click!</b></div></div>
+        </a>
+        <a class="card card--row card--open span-4" href="/aim-trainer">
+          <h3>Aim trainer test</h3>
+          <p>Thirty targets against the clock, misses counted.</p>
+          <div class="panel"><div class="tst tst--aim" aria-hidden="true"><i style="left: 62%; top: 46%"></i></div></div>
+        </a>
+        <a class="card card--row card--open span-4" href="/typing-speed-test">
+          <h3>Typing speed test</h3>
+          <p>Thirty seconds of common words, in words per minute.</p>
+          <div class="panel"><div class="tst tst--type" aria-hidden="true"><p><span class="ok">picture again </span><span class="cur">change</span> off play spell air away animal</p></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mind" aria-labelledby="mind-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="mind-h">Two tests for your brain</h2>
+        <p>Memory and perception, harder every round until you miss.</p>
+      </div>
+      <div class="grid g2">
+        <a class="card card--row card--open span-6" href="/number-memory-test">
+          <h3>Number memory test</h3>
+          <p>A number flashes, you type it back. One more digit each round.</p>
+          <div class="panel"><div class="tst tst--mem" aria-hidden="true"><b>4170293</b></div></div>
+        </a>
+        <a class="card card--row card--open span-6" href="/colour-vision-test">
+          <h3>Colour vision test</h3>
+          <p>One tile is a shade lighter. The grid grows, the gap shrinks.</p>
+          <div class="panel"><div class="tst tst--col" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="odd"></i><i></i></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="Why Zapreflex">
+    <div class="wrap">
+      <p class="t-label">Your scores, your browser</p>
+      <p class="mo-wh__text">Every test runs in your browser and measures you against the one person who matters: <strong>yesterday's you</strong>. No account, no invented percentiles, just a number to beat.</p>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="science" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="science-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="science-h">The science behind each test</h2>
+          <p>Short guides to what moves each number, with every study linked.</p>
+        </div>
+        <a class="link" href="/guides">Read the five guides</a>
+      </div>
+      <ul class="rows span-6 start-7">
+        <li><span class="rows__name">Sleep and reaction time</span><p>17 to 19 hours awake matched a 0.05% blood alcohol level on some tests.</p><span class="rows__value">Williamson &amp; Feyer</span></li>
+        <li><span class="rows__name">Average typing speed</span><p>52 words per minute across 168,000 online typists.</p><span class="rows__value">Cambridge, Aalto</span></li>
+        <li><span class="rows__name">Memory span</span><p>About seven items, plus or minus two.</p><span class="rows__value">Miller, 1956</span></li>
+        <li><span class="rows__name">Colour vision</span><p>About 1 in 12 men have a colour vision deficiency.</p><span class="rows__value">National Eye Institute</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <h2 id="questions-h">Questions about the tests</h2>
+        <p style="margin-top: var(--s-3)">Something else? <a class="link" href="/contact">Write to us</a>.</p>
+        <div class="card-share" role="img" aria-label="A Zapreflex score card: reaction time, 231 milliseconds, a new personal best">
+          <div class="top"><i></i>Zapreflex</div>
+          <div><p class="lbl">Reaction time</p><p class="val">231<span>ms</span></p></div>
+          <p class="ln">231 ms on the Zapreflex reaction time test, a new personal best.</p>
+          <p class="url">Beat it at zapreflex.pages.dev</p>
+        </div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Are the tests free?</h3><p>Yes, all five, with no account and no app to install.</p></div>
+        <div class="faq__item"><h3>Where are my test scores saved?</h3><p>In your own browser, on this device. Nothing you score is sent to us.</p></div>
+        <div class="faq__item"><h3>Can I play the tests on my phone?</h3><p>Yes. Touch screens add a little delay, so compare phone scores with phone scores.</p></div>
+        <div class="faq__item"><h3>How do I share a test score?</h3><p>Press Share after a run. You get an image card to post or send.</p></div>
+        <div class="faq__item"><h3>Is the colour test a colour blindness test?</h3><p>No. It is a game about close shades on your screen. An eye care professional tests colour vision.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Your first score takes two minutes</h2>
+        <p class="t-small muted">Free, no sign-up. Your scores stay in your browser.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="/reaction-time-test">Test your reaction time</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Zapreflex</a>
+          <p class="footer__lede">Five tests. One profile. Beat yesterday.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Tests</h3><ul><li><a href="/reaction-time-test">Reaction</a></li><li><a href="/aim-trainer">Aim</a></li><li><a href="/typing-speed-test">Typing</a></li><li><a href="/number-memory-test">Memory</a></li><li><a href="/colour-vision-test">Colour</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Profile</h3><ul><li><a href="/profile">Your profile</a></li><li><a href="/tests">All tests</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Guides</h3><ul><li><a href="/guides/what-affects-your-reaction-time">Reaction time</a></li><li><a href="/guides/average-typing-speed">Typing speed</a></li><li><a href="/guides">All guides</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/cookie-policy">Cookies</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Zapreflex · <a href="/privacy-policy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/cookie-settings">Cookie settings</a></span>
+        <div class="socials"></div>
+        <span>For fun and practice, not a medical test.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="/reaction-time-test">Test your reaction time</a>
+</nav>
+
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+/*
+ * Zapreflex design tokens: the taste-skill deal (start.mjs, software, trade game):
+ * palette "black-crimson" (bg #0a0a0a, surface #151515, ink #efefef, muted #8c8c8c, accent #b11226),
+ * pairing Epilogue + JetBrains Mono, radius round, buttons tonal, mark stack. The home page
+ * (public/index.html) uses the same values through the kit's --p-* tokens.
+ * Contrast on #0a0a0a: ink 17.4:1, muted 6.2:1. Crimson is a fill under white text, never small text on black.
+ */
+@theme {
+  --font-sans: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: #0a0a0a;
+  --color-surface: #151515;
+  --color-paper: #1b1b1b;
+  --color-ink: #efefef;
+  --color-ink-muted: #8c8c8c;
+  --color-line: #262626;
+  --color-line-strong: #3a3a3a;
+  --color-crimson: #b11226;
+  --color-crimson-bright: #e0283f;
+  --color-go: #19c37d;
+  --color-danger: #ff6b6b;
+  --color-danger-bg: #2a1212;
+
+  --radius-card: 24px;
+  --radius-panel: 16px;
+  --radius-control: 999px;
+}
+
+@layer base {
+  @font-face {
+    font-family: "Epilogue";
+    src: url("/assets/fonts/epilogue-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+    font-weight: 400 500;
+    font-display: swap;
+  }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  /* Headlines at the dealt display weight (400), carried by size and tight tracking. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px; /* never smaller: phones zoom the page otherwise */
+  }
+}
+
+@layer components {
+  /* The kit's .wrap: 1280 wide on the home page's lines (gutter 80 / 48 / 24). */
+  .wrap-page {
+    width: min(100% - 48px, 1280px);
+    margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .wrap-page {
+      width: min(100% - 96px, 1280px);
+    }
+  }
+  @media (min-width: 1024px) {
+    .wrap-page {
+      width: min(100% - 160px, 1280px);
+    }
+  }
+
+  /* Buttons: the dealt "tonal" look: a crimson pill and a soft grey pill. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 48px;
+    padding-inline: 24px;
+    border-radius: var(--radius-control);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.97);
+  }
+  .btn-primary {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-crimson-bright);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: #1f1f1f;
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    background: #2a2a2a;
+    transform: translateY(-1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  a.card {
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+  }
+
+  /* Underlines that draw on hover (nav, footer, text links). */
+  .draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease;
+  }
+  .draw:hover {
+    background-size: 100% 1px;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+
+  /* Form fields shared by every tool. */
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  .field > label,
+  .field > .field-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .input {
+    height: 44px;
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+    padding-inline: 12px;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease;
+  }
+  .input:hover {
+    border-color: #a8a8a8;
+  }
+  .input:focus {
+    border-color: var(--color-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px #5a1019;
+  }
+  .input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  textarea.input {
+    height: auto;
+    padding-block: 10px;
+    line-height: 1.5;
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--color-ink-muted);
+  }
+  .error {
+    font-size: 13px;
+    color: var(--color-danger);
+  }
+
+  .glow {
+    background:
+      radial-gradient(60% 80% at 50% 0%, rgb(177 18 38 / 0.22), transparent 70%),
+      var(--color-canvas);
+  }
+
+
+  /* Long-form article typography. */
+  .prose-eb {
+    color: var(--color-ink);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    max-width: 68ch;
+  }
+  .prose-eb > * + * {
+    margin-top: 1.1rem;
+  }
+  .prose-eb h2 {
+    font-size: 2rem;
+    line-height: 1.12;
+    margin-top: 3rem;
+  }
+  .prose-eb h3 {
+    font-size: 1.2rem;
+    margin-top: 1.75rem;
+  }
+  .prose-eb ul,
+  .prose-eb ol {
+    padding-left: 1.25rem;
+  }
+  .prose-eb ul {
+    list-style: disc;
+  }
+  .prose-eb ol {
+    list-style: decimal;
+  }
+  .prose-eb li + li {
+    margin-top: 0.4rem;
+  }
+  .prose-eb a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+  }
+  .prose-eb a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose-eb strong {
+    font-weight: 600;
+  }
+  .prose-eb code,
+  .formula {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    border-radius: 6px;
+    padding: 0.1em 0.4em;
+  }
+  .formula {
+    display: block;
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    border-left: 3px solid var(--color-ink);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .prose-eb table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-eb th,
+  .prose-eb td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-eb th {
+    font-weight: 500;
+    background: var(--color-surface);
+  }
+}
+
+@layer components {
+  .test-stage {
+    min-height: 440px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+  }
+  @media (min-width: 768px) {
+    .test-stage {
+      min-height: 520px;
+    }
+  }
+  .result-pop {
+    animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .aim-target {
+    animation: pop 0.18s ease-out;
+    touch-action: manipulation;
+  }
+  .radar-shape {
+    transform-origin: 200px 200px;
+    animation: pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .shake {
+    animation: shake 0.3s;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .no-print,
+  header,
+  footer {
+    display: none !important;
+  }
+  .print-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  @page {
+    margin: 16mm;
+  }
+}
