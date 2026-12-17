@@ -19,9 +19,11 @@
 <meta name="google-site-verification" content="ecRzOImQTkNyYt3wZxavvCTFMINYzUUIGXoGVSLXBVQ">
 <!-- adsense:start · written by scripts/sync-adsense.mjs from NEXT_PUBLIC_ADSENSE_CLIENT: change that, not this block -->
 <meta name="google-adsense-account" content="ca-pub-7078476725987475">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7078476725987475" crossorigin="anonymous"></script>
+<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7078476725987475";document.head.appendChild(s)},800)})</script>
 <!-- adsense:end -->
+<link rel="preload" href="/assets/img/hero-go.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/ui/base.css">
@@ -69,7 +71,7 @@
   .ly-collage .pc-score { background: #1b1b1b; padding: 3.6cqw 4cqw; display: grid; gap: 1.2cqw; align-content: start; }
   .pc-score .lbl { font: 500 max(13px, 1.8cqw)/1.2 "Epilogue", sans-serif; color: #8c8c8c; }
   .pc-score .val { font: 500 10cqw/1 "Epilogue", sans-serif; letter-spacing: -0.04em; }
-  .pc-score .val i { font: 400 3.4cqw/1 "JetBrains Mono", monospace; color: #e0283f; font-style: normal; margin-left: 1cqw; }
+  .pc-score .val i { font: 400 3.4cqw/1 "JetBrains Mono", monospace; color: #ff7a8a; font-style: normal; margin-left: 1cqw; }
   .pc-score .pb { justify-self: start; background: #b11226; color: #fff; border-radius: 99px; padding: .8cqw 2.2cqw; font: 500 max(13px, 1.8cqw)/1.2 "Epilogue", sans-serif; }
   .ly-collage .pc-aim { background: #151515; position: relative; }
   .pc-aim .t { position: absolute; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%; border: 1.4cqw solid #e0283f; background: radial-gradient(circle, #efefef 0 18%, transparent 19% 44%, #e0283f 45% 62%, transparent 63%); }
@@ -214,7 +216,7 @@
       <div class="ly-collage span-6 start-4 zp" role="img" aria-label="Zapreflex test screens: the reaction test turning green with a 231 millisecond score, the aim trainer and typing test, then the number memory and colour tests">
         <div class="ly-collage__set is-on">
           <div class="ly-piece pc-wait" style="left: 4%; top: 6%; width: 48%; height: 40%"><b>Wait for green…</b><small>Don't click yet</small></div>
-          <div class="ly-piece pc-go" style="left: 30%; top: 36%; width: 66%; height: 40%"><b>Click!</b><small>Try 3 of 5</small></div>
+          <div class="ly-piece" style="left: 30%; top: 36%; width: 66%; height: 40%"><img src="/assets/img/hero-go.webp" alt="" width="828" height="502" fetchpriority="high"></div>
           <div class="ly-piece pc-score" style="left: 4%; top: 72%; width: 50%; height: 24%"><span class="lbl">Reaction time · average</span><span class="val">231<i>ms</i></span></div>
         </div>
         <div class="ly-collage__set" aria-hidden="true">

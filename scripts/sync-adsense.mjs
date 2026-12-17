@@ -42,7 +42,8 @@ const afterStartLine = html.indexOf("\n", startAt) + 1;
 const tags = pub
   ? [
       `<meta name="google-adsense-account" content="ca-${pub}">`,
-      `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${pub}" crossorigin="anonymous"></script>`,
+      // the AdSense tag, added once the page has loaded so it never delays the first paint (src/lib/adsense.ts does the same on every other page)
+      `<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${pub}";document.head.appendChild(s)},800)})</script>`,
     ]
   : [];
 writeIfChanged(indexPath, html.slice(0, afterStartLine) + tags.map((t) => t + eol).join("") + html.slice(endAt));

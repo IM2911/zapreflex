@@ -31,8 +31,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <head>
         <link rel="preload" href="/assets/fonts/epilogue-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        {/* A plain async tag, as AdSense asks. It also loads Google's consent message for EEA, UK and Swiss visitors. */}
-        {ADSENSE_SCRIPT_SRC && <script async src={ADSENSE_SCRIPT_SRC} crossOrigin="anonymous" />}
+        {/* The AdSense tag (which also loads Google's consent message for EEA, UK and Swiss visitors), injected after load. */}
+        {ADSENSE_SCRIPT_SRC && (
+          <script
+            // The AdSense tag, added once the page has loaded so the tests and the first paint never wait for it.
+            dangerouslySetInnerHTML={{
+              __html: `addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src=${JSON.stringify(ADSENSE_SCRIPT_SRC)};document.head.appendChild(s)},800)})`,
+            }}
+          />
+        )}
       </head>
       <body className="flex min-h-screen flex-col antialiased">{children}</body>
     </html>
