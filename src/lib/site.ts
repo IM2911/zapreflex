@@ -11,7 +11,7 @@ export const SITE = {
   name: "Zapreflex",
   tagline: "Free reflex and brain tests",
   description:
-    "Five free browser tests for your reflexes and memory: reaction time, aim, typing speed, number memory and colour vision. Beat your best, see your profile, share your score. No sign-up.",
+    "Eight free browser tests for your reflexes and memory: reaction time, aim, typing speed, CPS, spacebar, number memory, sequence memory and colour vision. Beat your best, see your profile, share your score. No sign-up.",
   url: cleanUrl(process.env.NEXT_PUBLIC_SITE_URL || "https://zapreflex.pages.dev"),
   operator: {
     name: "Izam Montilla Gómez",

@@ -4,7 +4,7 @@ import { Profile } from "@/components/tests/Profile";
 
 export const metadata: Metadata = {
   title: "Your Profile",
-  description: "Your best scores on all five Zapreflex tests on one chart, with your recent runs. Saved in your browser only.",
+  description: "Your best scores on every Zapreflex test on one chart, with your recent runs. Saved in your browser only.",
   alternates: { canonical: "/profile" },
 };
 

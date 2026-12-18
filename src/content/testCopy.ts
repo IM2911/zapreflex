@@ -61,6 +61,40 @@ export const TEST_COPY: Record<TestId, TestCopy> = {
       { q: "Do mistakes lower my WPM?", a: "Yes. Only correct characters count, so a wrong word adds nothing except the letters you got right in place." },
     ],
   },
+  cps: {
+    title: "CPS test",
+    metaTitle: "CPS Test: Check Your Clicks Per Second (1, 5 or 10 Seconds)",
+    description: "A free clicks-per-second test. Click as fast as you can for 1, 5 or 10 seconds and get your CPS to one decimal. Save your best and share your score.",
+    lead: "Click the panel as fast as you can. Choose 1, 5 or 10 seconds; the clock starts on your first click.",
+    how: [
+      "Pick a duration, then click the big panel. The timer starts on the first click, not before.",
+      "Every press of the mouse button (or tap on a touch screen) on the panel counts once.",
+      "Your score is clicks divided by seconds, to one decimal: 37 clicks in 5 seconds is 7.4 CPS.",
+      "Shorter runs give higher scores because nobody can keep a sprint going for long. Compare 5-second scores with 5-second scores.",
+    ],
+    tips: ["Rest your hand on the mouse and click from the finger, not the wrist.", "Try one finger first, then two fingers on the same button.", "Relax between runs. Tense muscles click slower, not faster.", "Stop if your hand or wrist hurts. A score is never worth an injury."],
+    faq: [
+      { q: "What is a good CPS?", a: "There is no official average. Compare yourself with your own best on the same mouse and the same duration." },
+      { q: "Do auto-clickers work?", a: "They would, but then the score is the program's, not yours. The test is for fun and practice." },
+      { q: "Is jitter or butterfly clicking safe?", a: "Fast clicking techniques strain the hand and forearm. The NHS lists repetitive movements among the causes of repetitive strain injury, so keep sessions short." },
+    ],
+  },
+  spacebar: {
+    title: "Spacebar speed test",
+    metaTitle: "Spacebar Speed Test: How Fast Can You Press Space?",
+    description: "A free spacebar counter. Press the spacebar as many times as you can in 1, 5 or 10 seconds and get your presses per second. No download.",
+    lead: "Press the spacebar as fast as you can. Choose 1, 5 or 10 seconds; the clock starts on your first press.",
+    how: [
+      "Pick a duration, then press the spacebar. The timer starts on the first press.",
+      "Holding the key down does not count: only separate presses do.",
+      "Your score is presses per second, to one decimal.",
+    ],
+    tips: ["Use your thumb, the way you would while typing.", "Keep the movement small: the key only needs to go down a few millimetres.", "Take breaks. Fast repetitive tapping is hard on the hand."],
+    faq: [
+      { q: "Can I play on a phone?", a: "This test needs a physical keyboard. On a phone, try the CPS test instead." },
+      { q: "Why does my keyboard matter?", a: "Some keyboards need more force or travel than others. Compare scores on the same keyboard." },
+    ],
+  },
   memory: {
     title: "Number memory test",
     metaTitle: "Number Memory Test: How Many Digits Can You Remember?",
@@ -75,6 +109,22 @@ export const TEST_COPY: Record<TestId, TestCopy> = {
     faq: [
       { q: "What is a normal score?", a: "Psychologist George Miller described a span of about seven items, plus or minus two, in a famous 1956 paper. Grouping lets many people go further." },
       { q: "Is this an IQ test?", a: "No. It measures one kind of short-term memory under one set of conditions, and it is for fun and practice." },
+    ],
+  },
+  sequence: {
+    title: "Sequence memory test",
+    metaTitle: "Sequence Memory Test: Repeat the Pattern",
+    description: "A free visual memory game. Watch the tiles light up in order, repeat the pattern, and add one step every level. Your score is the longest sequence you repeat.",
+    lead: "Tiles light up one after another. Repeat the order. Every level adds one more step.",
+    how: [
+      "A 3 × 3 grid lights up a sequence, one tile at a time. Then it is your turn to click the same tiles in the same order.",
+      "Each level repeats the whole sequence with one new step at the end.",
+      "One wrong tile ends the run. Your score is the longest sequence you repeated correctly.",
+    ],
+    tips: ["Say the positions in your head: top left, middle, bottom right.", "Trace the path as a shape rather than single tiles.", "Do not click during the playback; just watch."],
+    faq: [
+      { q: "How is this different from the number memory test?", a: "Number memory tests digits you read. Sequence memory tests positions and order you see. Many people are better at one than the other." },
+      { q: "Does it get faster?", a: "A little. The playback speeds up slightly as the sequence grows." },
     ],
   },
   colour: {

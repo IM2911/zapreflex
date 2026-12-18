@@ -31,6 +31,23 @@ export function matchingChars(target: string, typed: string): number {
   return n;
 }
 
+/** Presses per second over a timed run, to one decimal. */
+export function perSecond(presses: number, seconds: number): number {
+  if (!(seconds > 0) || !(presses >= 0)) return 0;
+  return Math.round((presses / seconds) * 10) / 10;
+}
+
+/** A random sequence of `n` tile indexes on a grid of `cells`, never the same tile twice in a row. */
+export function randomSequence(n: number, cells: number, rand: () => number = Math.random): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) {
+    let v = Math.floor(rand() * cells);
+    if (out.length && v === out[out.length - 1]) v = (v + 1) % cells;
+    out.push(v);
+  }
+  return out;
+}
+
 /** How long the number memory test shows an n-digit number, in ms. */
 export function memoryShowTime(digits: number): number {
   return 1000 + digits * 600;
@@ -58,7 +75,10 @@ const SCALE: Record<TestId, { worst: number; best: number }> = {
   reaction: { worst: 500, best: 150 },
   aim: { worst: 1000, best: 300 },
   typing: { worst: 0, best: 120 },
+  cps: { worst: 3, best: 14 },
+  spacebar: { worst: 3, best: 12 },
   memory: { worst: 3, best: 15 },
+  sequence: { worst: 1, best: 20 },
   colour: { worst: 1, best: 30 },
 };
 

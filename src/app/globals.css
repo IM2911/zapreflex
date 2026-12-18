@@ -341,6 +341,18 @@
     transform-origin: 200px 200px;
     animation: pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2);
   }
+  .tap-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+    border-radius: 999px;
+    border: 3px solid var(--color-crimson-bright);
+    animation: ring 0.35s ease-out forwards;
+    pointer-events: none;
+  }
   .shake {
     animation: shake 0.3s;
   }
@@ -353,6 +365,16 @@
   to {
     transform: none;
     opacity: 1;
+  }
+}
+@keyframes ring {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 @keyframes shake {

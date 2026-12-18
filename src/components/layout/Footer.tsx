@@ -30,7 +30,7 @@ export function Footer() {
           <a href="/" className="inline-block">
             <Logo />
           </a>
-          <p className="mt-5 max-w-xs font-display text-[28px] leading-tight tracking-tight">Five tests. One profile. Beat yesterday.</p>
+          <p className="mt-5 max-w-xs font-display text-[28px] leading-tight tracking-tight">Eight tests. One profile. Beat yesterday.</p>
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title} className="lg:col-span-2">

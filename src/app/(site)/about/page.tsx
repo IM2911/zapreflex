@@ -30,7 +30,7 @@ export default function AboutPage() {
       <h2>No fake rankings</h2>
       <p>
         Many test sites tell you that you beat a certain percentage of people. We do not, because we do not collect anyone&apos;s scores. You are compared with your own best, and, where a
-        published study gives one, with that study&apos;s figure and a link to it. The 0–100 profile chart is our own scale for putting five tests on one picture, and it says so.
+        published study gives one, with that study&apos;s figure and a link to it. The 0–100 profile chart is our own scale for putting every test on one picture, and it says so.
       </p>
 
       <h2>Who makes it</h2>

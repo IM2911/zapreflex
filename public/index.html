@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zapreflex: free reflex and brain tests</title>
-<meta name="description" content="Five free browser tests: reaction time, aim, typing speed, number memory and colour vision. Two minutes each, a profile of your bests, a score card to share. No sign-up.">
+<meta name="description" content="Eight free browser tests: reaction time, aim, typing speed, CPS, spacebar, number memory, sequence memory and colour vision. A profile of your bests and a score card to share. No sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zapreflex: free reflex and brain tests">
-<meta property="og:description" content="Reaction, aim, typing, memory and colour. Five tests, two minutes each. Beat your best and share it.">
+<meta property="og:description" content="Reaction, aim, typing, CPS, memory and colour. Eight tests, two minutes each. Beat your best and share it.">
 <meta property="og:url" content="https://zapreflex.pages.dev/">
 <meta property="og:image" content="https://zapreflex.pages.dev/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -179,16 +179,19 @@
               <a href="/reaction-time-test">Reaction time<span>Click when it turns green</span></a>
               <a href="/aim-trainer">Aim trainer<span>Thirty targets, one clock</span></a>
               <a href="/typing-speed-test">Typing speed<span>Words per minute in 30s</span></a>
+              <a href="/cps-test">CPS test<span>Clicks per second</span></a>
+              <a href="/spacebar-speed-test">Spacebar test<span>Presses per second</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Mind</p>
               <a href="/number-memory-test">Number memory<span>One more digit each round</span></a>
+              <a href="/sequence-memory-test">Sequence memory<span>Repeat the pattern</span></a>
               <a href="/colour-vision-test">Colour vision<span>Spot the different shade</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="/profile">
               <div class="panel"><div class="tst tst--go" aria-hidden="true"><b>231 ms</b></div></div>
               <span class="t-card">Your profile</span>
-              <span class="t-small muted">Five bests on one chart</span>
+              <span class="t-small muted">Every best on one chart</span>
             </a>
           </div>
         </div>
@@ -211,7 +214,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">Free reflex and brain tests</h1>
-        <p class="hero__lead">Reaction, aim, typing, memory and colour: 5 tests, 2 minutes each, no sign-up.</p>
+        <p class="hero__lead">Reaction, aim, typing, CPS, memory and colour: 8 tests, 2 minutes each, no sign-up.</p>
       </div>
       <div class="ly-collage span-6 start-4 zp" role="img" aria-label="Zapreflex test screens: the reaction test turning green with a 231 millisecond score, the aim trainer and typing test, then the number memory and colour tests">
         <div class="ly-collage__set is-on">
@@ -241,7 +244,7 @@
         <h2 id="profile-h" class="span-5">Every test and every best in one profile</h2>
         <p class="span-6 start-7">Pick a test, play a run, and your best lands in the list with your last five tries. It all stays in your browser, with no account. <a class="link" href="/profile">Open your profile</a></p>
       </div>
-      <div class="ui app fill" role="img" aria-label="The Zapreflex profile: five tests listed with their best scores beside an open reaction time run, its five tries and a new personal best">
+      <div class="ui app fill" role="img" aria-label="The Zapreflex profile: tests listed with their best scores beside an open reaction time run, its five tries and a new personal best">
         <div class="app__pane app__pane--list">
           <div class="ui ui-panel ui-win" data-open="Played" data-work="Playing" data-done="Best">
             <div class="ui-win__bar">
@@ -251,9 +254,9 @@
             </div>
             <div class="ui-win__body">
               <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on">All tests<em>5</em></span>
-                <span class="ui-win__nav">Reflexes<em>3</em></span>
-                <span class="ui-win__nav">Mind<em>2</em></span>
+                <span class="ui-win__nav is-on">All tests<em>8</em></span>
+                <span class="ui-win__nav">Reflexes<em>5</em></span>
+                <span class="ui-win__nav">Mind<em>3</em></span>
                 <span class="ui-win__label">History</span>
                 <span class="ui-win__nav">Today</span>
                 <span class="ui-win__nav">This week</span>
@@ -293,8 +296,8 @@
   <section class="section" id="tests" aria-labelledby="tests-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="tests-h">Three tests for your reflexes</h2>
-        <p>Speed of eye, hand and fingers. Each takes about a minute and saves your best.</p>
+        <h2 id="tests-h">Tests for your reflexes</h2>
+        <p>Speed of eye, hand and fingers. Plus the <a class="link" href="/cps-test">CPS test</a> and the <a class="link" href="/spacebar-speed-test">spacebar test</a>.</p>
       </div>
       <div class="grid g3">
         <a class="card card--row card--open span-4" href="/reaction-time-test">
@@ -319,8 +322,8 @@
   <section class="section" id="mind" aria-labelledby="mind-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="mind-h">Two tests for your brain</h2>
-        <p>Memory and perception, harder every round until you miss.</p>
+        <h2 id="mind-h">Tests for your brain</h2>
+        <p>Harder every round until you miss. Plus the <a class="link" href="/sequence-memory-test">sequence memory test</a>.</p>
       </div>
       <div class="grid g2">
         <a class="card card--row card--open span-6" href="/number-memory-test">
@@ -351,7 +354,7 @@
           <h2 id="science-h">The science behind each test</h2>
           <p>Short guides to what moves each number, with every study linked.</p>
         </div>
-        <a class="link" href="/guides">Read the five guides</a>
+        <a class="link" href="/guides">Read the six guides</a>
       </div>
       <ul class="rows span-6 start-7">
         <li><span class="rows__name">Sleep and reaction time</span><p>17 to 19 hours awake matched a 0.05% blood alcohol level on some tests.</p><span class="rows__value">Williamson &amp; Feyer</span></li>
@@ -375,7 +378,7 @@
         </div>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Are the tests free?</h3><p>Yes, all five, with no account and no app to install.</p></div>
+        <div class="faq__item"><h3>Are the tests free?</h3><p>Yes, all eight, with no account and no app to install.</p></div>
         <div class="faq__item"><h3>Where are my test scores saved?</h3><p>In your own browser, on this device. Nothing you score is sent to us.</p></div>
         <div class="faq__item"><h3>Can I play the tests on my phone?</h3><p>Yes. Touch screens add a little delay, so compare phone scores with phone scores.</p></div>
         <div class="faq__item"><h3>How do I share a test score?</h3><p>Press Share after a run. You get an image card to post or send.</p></div>
@@ -398,9 +401,9 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Zapreflex</a>
-          <p class="footer__lede">Five tests. One profile. Beat yesterday.</p>
+          <p class="footer__lede">Eight tests. One profile. Beat yesterday.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Tests</h3><ul><li><a href="/reaction-time-test">Reaction</a></li><li><a href="/aim-trainer">Aim</a></li><li><a href="/typing-speed-test">Typing</a></li><li><a href="/number-memory-test">Memory</a></li><li><a href="/colour-vision-test">Colour</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Tests</h3><ul><li><a href="/reaction-time-test">Reaction</a></li><li><a href="/aim-trainer">Aim</a></li><li><a href="/typing-speed-test">Typing</a></li><li><a href="/cps-test">CPS</a></li><li><a href="/number-memory-test">Memory</a></li><li><a href="/colour-vision-test">Colour</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Profile</h3><ul><li><a href="/profile">Your profile</a></li><li><a href="/tests">All tests</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Guides</h3><ul><li><a href="/guides/what-affects-your-reaction-time">Reaction time</a></li><li><a href="/guides/average-typing-speed">Typing speed</a></li><li><a href="/guides">All guides</a></li></ul></div>
         <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/cookie-policy">Cookies</a></li></ul></div>

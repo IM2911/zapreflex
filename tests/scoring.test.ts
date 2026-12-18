@@ -80,3 +80,22 @@ describe("content", () => {
     for (const g of GUIDES) expect(g.sources.length, g.slug).toBeGreaterThan(0);
   });
 });
+
+import { perSecond, randomSequence } from "@/lib/scoring";
+
+describe("speed tests", () => {
+  it("rounds presses per second to one decimal", () => {
+    expect(perSecond(37, 5)).toBe(7.4);
+    expect(perSecond(0, 5)).toBe(0);
+    expect(perSecond(10, 0)).toBe(0);
+  });
+});
+
+describe("sequence", () => {
+  it("never repeats a tile twice in a row and stays on the grid", () => {
+    const seq = randomSequence(200, 9, () => 0.5);
+    expect(seq).toHaveLength(200);
+    for (let i = 1; i < seq.length; i++) expect(seq[i]).not.toBe(seq[i - 1]);
+    for (const v of seq) expect(v >= 0 && v < 9).toBe(true);
+  });
+});

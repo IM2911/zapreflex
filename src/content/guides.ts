@@ -42,6 +42,7 @@ const SRC = {
   aaltoTyping: { title: "Aalto University — Observations on Typing from 136 Million Keystrokes", url: "https://userinterfaces.aalto.fi/136Mkeystrokes/" },
   miller: { title: "Miller (1956), The magical number seven, plus or minus two — Psychological Review", url: "https://doi.org/10.1037/h0043158" },
   cowan: { title: "Cowan (2001), The magical number 4 in short-term memory — Behavioral and Brain Sciences", url: "https://doi.org/10.1017/S0140525X01003922" },
+  nhsRsi: { title: "NHS — Repetitive strain injury (RSI)", url: "https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/" },
   nei: { title: "National Eye Institute — Color blindness", url: "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness" },
   medline: { title: "MedlinePlus Genetics — Color vision deficiency", url: "https://medlineplus.gov/genetics/condition/color-vision-deficiency/" },
 } satisfies Record<string, Source>;
@@ -198,6 +199,49 @@ export const GUIDES: Guide[] = [
       },
     ],
     sources: [SRC.cambridgeTyping, SRC.aaltoTyping],
+  },
+  {
+    slug: "how-to-click-faster",
+    title: "How to click faster (without hurting your hand)",
+    navLabel: "Clicking speed",
+    metaTitle: "How to Click Faster: CPS Tips and Staying Safe",
+    description: "Techniques to raise your clicks per second and spacebar speed, why short runs score higher, and how to avoid strain, with the NHS advice on repetitive strain injury.",
+    published: D,
+    updated: D,
+    summary: "More clicks per second comes from relaxed, small movements. Here is how, and where speed stops being worth it.",
+    test: "cps-test",
+    sections: [
+      {
+        heading: "What a CPS score measures",
+        paragraphs: [
+          "Clicks per second is simply the number of clicks divided by the time. On Zapreflex the timer starts on your first click, so reaction time does not count: it is pure repetition speed.",
+          "Short runs give higher numbers. Almost anyone is faster over 1 second than over 10, because a sprint cannot be held. Only compare runs of the same length, on the same mouse.",
+        ],
+      },
+      {
+        heading: "Techniques that raise your score",
+        list: [
+          "Click from the finger joint, not the wrist. The smaller the movement, the faster it repeats.",
+          "Try two fingers on the same button, alternating. Many people gain a little from the rhythm.",
+          "Keep the hand relaxed. Tension slows the release of the button, and the release is half of every click.",
+          "Warm up with one or two easy runs before a serious one.",
+        ],
+      },
+      {
+        heading: "The spacebar is different",
+        paragraphs: [
+          "On the spacebar test you tap with the thumb. Keyboards differ a lot in how far a key travels and how hard it is to press, so a lighter keyboard can add presses without any change in you. Holding the key down does not count; only separate presses do.",
+        ],
+      },
+      {
+        heading: "Know when to stop",
+        paragraphs: [
+          "The NHS lists repetitive movements, including typing, among the causes of repetitive strain injury. Its symptoms usually start gradually: pain, stiffness, tingling or numbness, cramps or swelling in the hand, wrist, forearm or elbow.",
+          "Keep sessions short, rest between runs and stop if anything hurts. If symptoms do not go away or get worse, the NHS advises seeing a doctor. No score is worth an injury.",
+        ],
+      },
+    ],
+    sources: [SRC.nhsRsi],
   },
   {
     slug: "how-many-digits-can-you-remember",

@@ -1,8 +1,8 @@
 /**
- * The five tests. Scores are computed in src/lib/scoring.ts; each test has a "better" direction.
+ * The eight tests. Scores are computed in src/lib/scoring.ts; each test has a "better" direction.
  * Reference figures are shown only where a published source gives one (see `reference`).
  */
-export type TestId = "reaction" | "aim" | "typing" | "memory" | "colour";
+export type TestId = "reaction" | "aim" | "typing" | "cps" | "spacebar" | "memory" | "sequence" | "colour";
 
 export interface TestInfo {
   id: TestId;
@@ -56,6 +56,26 @@ export const TESTS: TestInfo[] = [
     },
   },
   {
+    id: "cps",
+    slug: "cps-test",
+    name: "CPS test",
+    short: "CPS",
+    line: "Click as fast as you can for 5 seconds. Clicks per second, to one decimal.",
+    unit: "cps",
+    better: "higher",
+    guide: "how-to-click-faster",
+  },
+  {
+    id: "spacebar",
+    slug: "spacebar-speed-test",
+    name: "Spacebar speed test",
+    short: "Spacebar",
+    line: "Hit the spacebar as many times as you can in 5 seconds.",
+    unit: "per sec",
+    better: "higher",
+    guide: "how-to-click-faster",
+  },
+  {
     id: "memory",
     slug: "number-memory-test",
     name: "Number memory test",
@@ -69,6 +89,16 @@ export const TESTS: TestInfo[] = [
       label: "the classic span, plus or minus two",
       source: { title: "Miller (1956), The magical number seven, plus or minus two — Psychological Review", url: "https://doi.org/10.1037/h0043158" },
     },
+  },
+  {
+    id: "sequence",
+    slug: "sequence-memory-test",
+    name: "Sequence memory test",
+    short: "Sequence",
+    line: "Watch the tiles light up, then repeat the pattern. One step longer each level.",
+    unit: "level",
+    better: "higher",
+    guide: "how-many-digits-can-you-remember",
   },
   {
     id: "colour",
